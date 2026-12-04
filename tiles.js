@@ -18,7 +18,7 @@ const getTiles = ({ width, height }, color) => {
     const tileHeight = height / 4;
     const tiles = [];
 
-    for (let row = -1; row < 3; row++) {
+    for (let row = -2; row < 2; row++) {
         tiles.push(getTile(tileWidth, tileHeight, row, color));
     }
 
@@ -45,10 +45,15 @@ const changeTileState = (key, lastTileClicked, color) => {
     }
 }
 
+const isTileMissed = (lastTileClicked, screen) => {
+    return lastTileClicked.rec.y + lastTileClicked.rec.height === screen.height;
+}
+
 module.exports = {
     updateTiles,
     getTileToClick,
     changeTileState,
     getTile,
     getTiles,
+    isTileMissed,
 }

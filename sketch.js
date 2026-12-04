@@ -18,16 +18,21 @@ const setup = () => {
         "S": 1,
         "D": 2,
         "F": 3,
-    }
+    };
+    const gameState = {
+        isGameOver: false,
+    };
 
-    return { screen, tiles, keys };
+    return { screen, tiles, keys, gameState };
 }
 
 const update = (world) => {
-    const { screen, tiles, keys } = world;
+    const { screen, tiles, keys, gameState } = world;
     const firstTile = tiles.at(0);
     const lastTileClicked = t.getTileToClick(tiles);
     const lastTile = tiles.at(-1);
+
+    if (gameState.isGameOver) return;
 
     t.updateTiles(tiles);
 
@@ -50,6 +55,10 @@ const update = (world) => {
 
     if (lastTile.rec.y === screen.width + lastTile.rec.height) {
         tiles.pop();
+    }
+
+    if (t.isTileMissed(lastTileClicked, screen)) {
+        gameState.isGameOver = true;
     }
 }
 
