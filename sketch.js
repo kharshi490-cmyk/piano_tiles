@@ -31,6 +31,7 @@ const setup = () => {
         "F": 3,
     };
     const gameState = {
+        img: r.LoadTexture("./Neon Rhythm Game Over.png"),
         isGameOver: false,
         score: 0,
     };
@@ -82,7 +83,6 @@ const draw = (world) => {
     const { tiles, gameState, screen, background } = world;
     const lastTile = tiles.at(-1);
 
-
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
     r.DrawTexturePro(
@@ -101,6 +101,24 @@ const draw = (world) => {
 
     if (gameState.isGameOver) {
         r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
+        r.DrawTexturePro(
+            gameState.img,
+            {
+                x: 0,
+                y: 0,
+                width: gameState.img.width,
+                height: gameState.img.height,
+            },
+            {
+                x: 50,
+                y: 300,
+                width: 500,
+                height: 200,
+            },
+            { x: 0, y: 0 },
+            0,
+            r.WHITE,
+        );
     }
 
     r.EndDrawing();
