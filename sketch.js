@@ -63,7 +63,9 @@ const update = (world) => {
 }
 
 const draw = (world) => {
-    const { tiles } = world;
+    const { tiles, gameState } = world;
+    const lastTile = tiles.at(-1);
+
 
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
@@ -72,6 +74,9 @@ const draw = (world) => {
         r.DrawRectangleRec(rec, color);
     }
 
+    if (gameState.isGameOver) {
+        r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
+    }
 
     r.EndDrawing();
 }
