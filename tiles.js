@@ -1,0 +1,54 @@
+const r = require("raylib");
+
+const getTile = (width, height, row, color) => {
+    const random = r.GetRandomValue(0, 3);
+    const x = random * width;
+    const y = row * height;
+
+    return {
+        rec: { x, y, width, height },
+        color,
+        col: random,
+        isClicked: false
+    };
+}
+
+const getTiles = ({ width, height }, color) => {
+    const tileWidth = width / 4;
+    const tileHeight = height / 4;
+    const tiles = [];
+
+    for (let row = -1; row < 3; row++) {
+        tiles.push(getTile(tileWidth, tileHeight, row, color));
+    }
+
+    return tiles;
+}
+
+const updateTiles = (tiles) => {
+    for (const { rec } of tiles) {
+        rec.y += 4;
+    }
+}
+
+const getTileToClick = (tiles) => {
+    for (let i = tiles.length - 1; i >= 0; i--) {
+        if (tiles[i].isClicked === false) return tiles[i];
+    }
+    return tiles.at(-1);
+}
+
+const changeTileState = (key, lastTileClicked, color) => {
+    if (key === lastTileClicked.col) {
+        lastTileClicked.color = color;
+        lastTileClicked.isClicked = true;
+    }
+}
+
+module.exports = {
+    updateTiles,
+    getTileToClick,
+    changeTileState,
+    getTile,
+    getTiles,
+}

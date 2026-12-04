@@ -1,29 +1,8 @@
 const r = require("raylib");
+const t = require("./tiles");
 
 const running = () => {
     return !r.WindowShouldClose();
-}
-
-const getTile = (width, height, row) => {
-
-    const random = r.GetRandomValue(0, 3);
-    const x = random * width;
-    const y = row * height;
-
-    return { rec: { x, y, width, height }, color: r.BLACK, col: random, isClicked: false };
-}
-const getTiles = ({ width, height }) => {
-    const tileWidth = width / 4;
-    const tileHeight = height / 4;
-
-    const tiles = [];
-
-    for (let row = -1; row < 3; row++) {
-        tiles.push(getTile(tileWidth, tileHeight, row));
-    }
-
-    return tiles;
-
 }
 
 const setup = () => {
@@ -33,7 +12,7 @@ const setup = () => {
     r.InitWindow(screen.width, screen.height, screen.title);
     r.SetTargetFPS(screen.FPS);
 
-    const tiles = getTiles(screen);
+    const tiles = t.getTiles(screen, r.BLACK);
     const keys = {
         "A": 0,
         "S": 1,
@@ -44,57 +23,34 @@ const setup = () => {
     return { screen, tiles, keys };
 }
 
-const updateTiles = (tiles) => {
-    for (const { rec } of tiles) {
-        rec.y += 4;
-    }
-}
-
-const getTileToClick = (tiles) => {
-    for (let i = tiles.length - 1; i >= 0; i--) {
-        if (tiles[i].isClicked === false) return tiles[i];
-    }
-    return tiles.at(-1);
-}
-
-const changeTileState = (key, lastTileClicked) => {
-    if (key === lastTileClicked.col) {
-        lastTileClicked.color = r.GRAY;
-        lastTileClicked.isClicked = true;
-    }
-}
-
 const update = (world) => {
     const { screen, tiles, keys } = world;
     const firstTile = tiles.at(0);
-    const lastTileClicked = getTileToClick(tiles);
+    const lastTileClicked = t.getTileToClick(tiles);
     const lastTile = tiles.at(-1);
 
-    updateTiles(tiles);
+    t.updateTiles(tiles);
 
     if (firstTile.rec.y === 0) {
-        tiles.unshift(getTile(firstTile.rec.width, firstTile.rec.height, -1))
+        tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
     }
 
     if (r.IsKeyPressed(r.KEY_A)) {
-        changeTileState(keys["A"], lastTileClicked);
+        t.changeTileState(keys["A"], lastTileClicked, r.GRAY);
     }
     if (r.IsKeyPressed(r.KEY_S)) {
-        changeTileState(keys["S"], lastTileClicked);
+        t.changeTileState(keys["S"], lastTileClicked, r.GRAY);
     }
     if (r.IsKeyPressed(r.KEY_D)) {
-        changeTileState(keys["D"], lastTileClicked);
+        t.changeTileState(keys["D"], lastTileClicked, r.GRAY);
     }
     if (r.IsKeyPressed(r.KEY_F)) {
-        changeTileState(keys["F"], lastTileClicked);
+        t.changeTileState(keys["F"], lastTileClicked, r.GRAY);
     }
 
     if (lastTile.rec.y === screen.width + lastTile.rec.height) {
         tiles.pop();
     }
-
-    // console.log(tiles);
-
 }
 
 const draw = (world) => {
@@ -105,7 +61,6 @@ const draw = (world) => {
 
     for (const { rec, color } of tiles) {
         r.DrawRectangleRec(rec, color);
-        // r.DrawRectangleLinesEx(rec, 0.5, r.DARKGRAY);
     }
 
 
