@@ -4,6 +4,30 @@ const running = () => {
     return !r.WindowShouldClose();
 }
 
+const getTile = (width, height, row) => {
+
+    const random = r.GetRandomValue(0, 3);
+    console.log({ random });
+
+    const x = random * width;
+    const y = row * height;
+
+    return { rec: { x, y, width, height }, color: r.BLACK };
+}
+const getTiles = ({ width, height }) => {
+    const tileWidth = width / 4;
+    const tileHeight = height / 4;
+
+    const tiles = [];
+
+    for (let row = 0; row < 4; row++) {
+        tiles.push(getTile(tileWidth, tileHeight, row));
+    }
+
+    return tiles;
+
+}
+
 const setup = () => {
     const screen = { width: 600, height: 800, title: "Piano_tiles", FPS: 50 };
 
@@ -11,7 +35,11 @@ const setup = () => {
     r.InitWindow(screen.width, screen.height, screen.title);
     r.SetTargetFPS(screen.FPS);
 
-    return { screen };
+    const tiles = getTiles(screen);
+    console.log(tiles);
+
+
+    return { screen, tiles };
 }
 
 const update = (world) => {
@@ -19,13 +47,15 @@ const update = (world) => {
 }
 
 const draw = (world) => {
+    const { screen, tiles } = world;
+
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
 
-    r.DrawRectangle(0 * 150, 0 * 200, 150, 200, r.BLACK);
-    r.DrawRectangle(1 * 150, 1 * 200, 150, 200, r.BLACK);
-    r.DrawRectangle(1 * 150, 2 * 200, 150, 200, r.BLACK);
-    r.DrawRectangle(3 * 150, 3 * 200, 150, 200, r.BLACK);
+    for (const { rec, color } of tiles) {
+        r.DrawRectangleRec(rec, color);
+    }
+
 
     r.EndDrawing();
 }
