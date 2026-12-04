@@ -18,7 +18,7 @@ const getTiles = ({ width, height }) => {
 
     const tiles = [];
 
-    for (let row = 0; row < 4; row++) {
+    for (let row = -1; row < 3; row++) {
         tiles.push(getTile(tileWidth, tileHeight, row));
     }
 
@@ -46,8 +46,14 @@ const updateTiles = (tiles) => {
 
 const update = (world) => {
     const { tiles } = world;
+    const lastTile = tiles.at(0);
 
     updateTiles(tiles);
+
+    if (lastTile.rec.y === 0) {
+        tiles.push(getTile(lastTile.rec.width, lastTile.rec.height, -1))
+    }
+
 }
 
 const draw = (world) => {
