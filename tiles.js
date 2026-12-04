@@ -38,10 +38,11 @@ const getTileToClick = (tiles) => {
     return tiles.at(-1);
 }
 
-const changeTileState = (key, lastTileClicked, color) => {
+const changeTileState = (key, lastTileClicked, color, gameState) => {
     if (key === lastTileClicked.col) {
         lastTileClicked.color = color;
         lastTileClicked.isClicked = true;
+        gameState.score++;
     }
 }
 

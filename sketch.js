@@ -30,6 +30,7 @@ const setup = () => {
     };
     const gameState = {
         isGameOver: false,
+        score: 0,
     };
 
     return { screen, tiles, keys, gameState, sound };
@@ -50,19 +51,19 @@ const update = (world) => {
     }
 
     if (r.IsKeyPressed(r.KEY_A)) {
-        t.changeTileState(keys["A"], lastTileClicked, r.GRAY);
+        t.changeTileState(keys["A"], lastTileClicked, r.GRAY, gameState);
         r.PlaySound(sound[0]);
     }
     if (r.IsKeyPressed(r.KEY_S)) {
-        t.changeTileState(keys["S"], lastTileClicked, r.GRAY);
+        t.changeTileState(keys["S"], lastTileClicked, r.GRAY, gameState);
         r.PlaySound(sound[1]);
     }
     if (r.IsKeyPressed(r.KEY_D)) {
-        t.changeTileState(keys["D"], lastTileClicked, r.GRAY);
+        t.changeTileState(keys["D"], lastTileClicked, r.GRAY, gameState);
         r.PlaySound(sound[2]);
     }
     if (r.IsKeyPressed(r.KEY_F)) {
-        t.changeTileState(keys["F"], lastTileClicked, r.GRAY);
+        t.changeTileState(keys["F"], lastTileClicked, r.GRAY, gameState);
         r.PlaySound(sound[3]);
     }
 
@@ -86,6 +87,7 @@ const draw = (world) => {
     for (const { rec, color } of tiles) {
         r.DrawRectangleRec(rec, color);
     }
+    r.DrawText("Score : " + gameState.score, 450, 20, 25, r.RED);
 
     if (gameState.isGameOver) {
         r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
