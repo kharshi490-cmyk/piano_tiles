@@ -12,6 +12,8 @@ const setup = () => {
     r.InitWindow(screen.width, screen.height, screen.title);
     r.InitAudioDevice();
 
+    const background = r.LoadTexture("./Neon Piano Dreams.png");
+
     const sound1 = r.LoadSound("./Piano.mf.C4.wav");
     const sound2 = r.LoadSound("./Piano.mf.D4.wav");
     const sound3 = r.LoadSound("./Piano.mf.E4.wav");
@@ -33,7 +35,7 @@ const setup = () => {
         score: 0,
     };
 
-    return { screen, tiles, keys, gameState, sound };
+    return { screen, tiles, keys, gameState, sound, background };
 }
 
 const update = (world) => {
@@ -51,19 +53,19 @@ const update = (world) => {
     }
 
     if (r.IsKeyPressed(r.KEY_A)) {
-        t.changeTileState(keys["A"], lastTileClicked, r.GRAY, gameState);
+        t.changeTileState(keys["A"], lastTileClicked, gameState);
         r.PlaySound(sound[0]);
     }
     if (r.IsKeyPressed(r.KEY_S)) {
-        t.changeTileState(keys["S"], lastTileClicked, r.GRAY, gameState);
+        t.changeTileState(keys["S"], lastTileClicked, gameState);
         r.PlaySound(sound[1]);
     }
     if (r.IsKeyPressed(r.KEY_D)) {
-        t.changeTileState(keys["D"], lastTileClicked, r.GRAY, gameState);
+        t.changeTileState(keys["D"], lastTileClicked, gameState);
         r.PlaySound(sound[2]);
     }
     if (r.IsKeyPressed(r.KEY_F)) {
-        t.changeTileState(keys["F"], lastTileClicked, r.GRAY, gameState);
+        t.changeTileState(keys["F"], lastTileClicked, gameState);
         r.PlaySound(sound[3]);
     }
 
@@ -77,12 +79,20 @@ const update = (world) => {
 }
 
 const draw = (world) => {
-    const { tiles, gameState } = world;
+    const { tiles, gameState, screen, background } = world;
     const lastTile = tiles.at(-1);
 
 
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
+    r.DrawTexturePro(
+        background,
+        { x: 0, y: 0, width: background.width, height: background.height },
+        { x: 0, y: 0, width: screen.width, height: screen.height },
+        { x: 0, y: 0 },
+        0,
+        r.WHITE,
+    );
 
     for (const { rec, color } of tiles) {
         r.DrawRectangleRec(rec, color);
