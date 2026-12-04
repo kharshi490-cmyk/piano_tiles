@@ -45,15 +45,19 @@ const updateTiles = (tiles) => {
 }
 
 const update = (world) => {
-    const { tiles } = world;
-    const lastTile = tiles.at(0);
+    const { screen, tiles } = world;
+    const firstTile = tiles.at(0);
+    const lastTile = tiles.at(-1);
 
     updateTiles(tiles);
 
-    if (lastTile.rec.y === 0) {
-        tiles.push(getTile(lastTile.rec.width, lastTile.rec.height, -1))
+    if (firstTile.rec.y === 0) {
+        tiles.unshift(getTile(firstTile.rec.width, firstTile.rec.height, -1))
     }
 
+    if (lastTile.rec.y === screen.width + lastTile.rec.height) {
+        tiles.pop();
+    }
 }
 
 const draw = (world) => {
