@@ -7,8 +7,6 @@ const running = () => {
 const getTile = (width, height, row) => {
 
     const random = r.GetRandomValue(0, 3);
-    console.log({ random });
-
     const x = random * width;
     const y = row * height;
 
@@ -36,14 +34,20 @@ const setup = () => {
     r.SetTargetFPS(screen.FPS);
 
     const tiles = getTiles(screen);
-    console.log(tiles);
-
 
     return { screen, tiles };
 }
 
+const updateTiles = (tiles) => {
+    for (const { rec } of tiles) {
+        rec.y += 2;
+    }
+}
+
 const update = (world) => {
-    // change the state
+    const { tiles } = world;
+
+    updateTiles(tiles);
 }
 
 const draw = (world) => {
@@ -71,3 +75,4 @@ module.exports = {
     draw,
     teardown,
 };
+
