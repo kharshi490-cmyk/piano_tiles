@@ -39,19 +39,29 @@ const setup = () => {
     return { screen, tiles, keys, gameState, sound, background };
 }
 
+const reset = (world, screen, gameState) => {
+    world.tiles = t.getTiles(screen, r.BLACK);
+    gameState.isGameOver = false;
+    gameState.score = 0;
+}
+
 const update = (world) => {
     const { screen, tiles, keys, gameState, sound } = world;
     const firstTile = tiles.at(0);
     const lastTileClicked = t.getTileToClick(tiles);
     const lastTile = tiles.at(-1);
 
+    if (r.IsKeyPressed(r.KEY_SPACE)) {
+        r.TakeScreenshot("screenshot4.png");
+    }
+
+    if (r.IsKeyDown(r.KEY_R)) {
+        reset(world, screen, gameState);
+    }
+
     if (gameState.isGameOver) return;
 
     t.updateTiles(tiles);
-
-    if (firstTile.rec.y === 0) {
-        tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
-    }
 
     if (r.IsKeyPressed(r.KEY_A)) {
         t.changeTileState(keys["A"], lastTileClicked, gameState);
@@ -70,13 +80,15 @@ const update = (world) => {
         r.PlaySound(sound[3]);
     }
 
-    if (lastTile.rec.y === screen.width + lastTile.rec.height) {
+    if (lastTile.rec.y >= screen.width + lastTile.rec.height) {
         tiles.pop();
+        tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
     }
 
     if (t.isTileMissed(lastTileClicked, screen)) {
         gameState.isGameOver = true;
     }
+
 }
 
 const draw = (world) => {
@@ -97,7 +109,7 @@ const draw = (world) => {
     for (const { rec, color } of tiles) {
         r.DrawRectangleRec(rec, color);
     }
-    r.DrawText("Score : " + gameState.score, 450, 20, 25, r.RED);
+    r.DrawText("Score : " + gameState.score, 450, 20, 25, r.WHITE);
 
     if (gameState.isGameOver) {
         r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
