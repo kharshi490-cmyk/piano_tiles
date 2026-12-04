@@ -10,6 +10,15 @@ const setup = () => {
 
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.width, screen.height, screen.title);
+    r.InitAudioDevice();
+
+    const sound1 = r.LoadSound("./Piano.mf.C4.wav");
+    const sound2 = r.LoadSound("./Piano.mf.D4.wav");
+    const sound3 = r.LoadSound("./Piano.mf.E4.wav");
+    const sound4 = r.LoadSound("./Piano.mf.G4.wav");
+
+    const sound = [sound1, sound2, sound3, sound4];
+
     r.SetTargetFPS(screen.FPS);
 
     const tiles = t.getTiles(screen, r.BLACK);
@@ -23,11 +32,11 @@ const setup = () => {
         isGameOver: false,
     };
 
-    return { screen, tiles, keys, gameState };
+    return { screen, tiles, keys, gameState, sound };
 }
 
 const update = (world) => {
-    const { screen, tiles, keys, gameState } = world;
+    const { screen, tiles, keys, gameState, sound } = world;
     const firstTile = tiles.at(0);
     const lastTileClicked = t.getTileToClick(tiles);
     const lastTile = tiles.at(-1);
@@ -42,15 +51,19 @@ const update = (world) => {
 
     if (r.IsKeyPressed(r.KEY_A)) {
         t.changeTileState(keys["A"], lastTileClicked, r.GRAY);
+        r.PlaySound(sound[0]);
     }
     if (r.IsKeyPressed(r.KEY_S)) {
         t.changeTileState(keys["S"], lastTileClicked, r.GRAY);
+        r.PlaySound(sound[1]);
     }
     if (r.IsKeyPressed(r.KEY_D)) {
         t.changeTileState(keys["D"], lastTileClicked, r.GRAY);
+        r.PlaySound(sound[2]);
     }
     if (r.IsKeyPressed(r.KEY_F)) {
         t.changeTileState(keys["F"], lastTileClicked, r.GRAY);
+        r.PlaySound(sound[3]);
     }
 
     if (lastTile.rec.y === screen.width + lastTile.rec.height) {

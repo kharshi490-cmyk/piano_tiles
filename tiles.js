@@ -27,7 +27,7 @@ const getTiles = ({ width, height }, color) => {
 
 const updateTiles = (tiles) => {
     for (const { rec } of tiles) {
-        rec.y += 4;
+        rec.y += 5;
     }
 }
 
