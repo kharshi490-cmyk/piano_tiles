@@ -1,5 +1,6 @@
 const r = require("raylib");
 const t = require("./tiles");
+const g = require("./game");
 
 const running = () => {
     return !r.WindowShouldClose();
@@ -39,29 +40,17 @@ const setup = () => {
     return { screen, tiles, keys, gameState, sound, background };
 }
 
-const reset = (world, screen, gameState) => {
-    world.tiles = t.getTiles(screen, r.BLACK);
-    gameState.isGameOver = false;
-    gameState.score = 0;
-}
-
 const update = (world) => {
     const { screen, tiles, keys, gameState, sound } = world;
-    const firstTile = tiles.at(0);
     const lastTileClicked = t.getTileToClick(tiles);
-    const lastTile = tiles.at(-1);
-
-    if (r.IsKeyPressed(r.KEY_SPACE)) {
-        r.TakeScreenshot("screenshot4.png");
-    }
 
     if (r.IsKeyDown(r.KEY_R)) {
-        reset(world, screen, gameState);
+        g.reset(world, screen, gameState);
     }
 
     if (gameState.isGameOver) return;
 
-    t.updateTiles(tiles);
+    t.update(tiles, screen.width);
 
     if (r.IsKeyPressed(r.KEY_A)) {
         t.changeTileState(keys["A"], lastTileClicked, gameState);
@@ -80,20 +69,9 @@ const update = (world) => {
         r.PlaySound(sound[3]);
     }
 
-    if (firstTile.rec.y >= 0) {
-        const newTile = t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK);
-        newTile.rec.y = firstTile.rec.y - firstTile.rec.height;
-        tiles.unshift(newTile);
-    }
-
-    if (lastTile.rec.y >= screen.width + lastTile.rec.height) {
-        tiles.pop();
-    }
-
     if (t.isTileMissed(lastTileClicked, screen)) {
         gameState.isGameOver = true;
     }
-
 }
 
 const draw = (world) => {
@@ -102,46 +80,21 @@ const draw = (world) => {
 
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
-    r.DrawTexturePro(
-        background,
-        { x: 0, y: 0, width: background.width, height: background.height },
-        { x: 0, y: 0, width: screen.width, height: screen.height },
-        { x: 0, y: 0 },
-        0,
-        r.WHITE,
-    );
+    g.drawBackground(background, screen);
 
-    for (const { rec, color } of tiles) {
-        r.DrawRectangleRec(rec, color);
-    }
+    t.draw(tiles);
     r.DrawText("Score : " + gameState.score, 450, 20, 25, r.WHITE);
 
     if (gameState.isGameOver) {
-        r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
-        r.DrawTexturePro(
-            gameState.img,
-            {
-                x: 0,
-                y: 0,
-                width: gameState.img.width,
-                height: gameState.img.height,
-            },
-            {
-                x: 50,
-                y: 300,
-                width: 500,
-                height: 200,
-            },
-            { x: 0, y: 0 },
-            0,
-            r.WHITE,
-        );
+        g.drawGameOver(lastTile, gameState);
     }
 
     r.EndDrawing();
 }
 
 const teardown = () => {
+    // r.UnloadSound(sound);
+    r.CloseAudioDevice();
     r.CloseWindow();
 }
 

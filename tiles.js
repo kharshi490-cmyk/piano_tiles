@@ -25,11 +25,31 @@ const getTiles = ({ width, height }, color) => {
     return tiles;
 }
 
-const updateTiles = (tiles) => {
+const moveTiles = (tiles) => {
     for (const { rec } of tiles) {
         rec.y += 6;
     }
+}
 
+const addNewTile = (firstTile, tiles) => {
+    const newTile = getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK);
+    newTile.rec.y = firstTile.rec.y - firstTile.rec.height;
+    tiles.unshift(newTile);
+}
+
+const update = (tiles, screenWidth) => {
+    const firstTile = tiles.at(0);
+    const lastTile = tiles.at(-1);
+
+    moveTiles(tiles);
+
+    if (firstTile.rec.y >= 0) {
+        addNewTile(firstTile, tiles);
+    }
+
+    if (lastTile.rec.y >= screenWidth + lastTile.rec.height) {
+        tiles.pop();
+    }
 }
 
 const getTileToClick = (tiles) => {
@@ -57,11 +77,21 @@ const isTileMissed = (lastTileClicked, screen) => {
     return lastTileClicked.rec.y + lastTileClicked.rec.height >= screen.height;
 }
 
+const draw = (tiles) => {
+    for (const { rec, color } of tiles) {
+        r.DrawRectangleRec(rec, color);
+    }
+}
+
+
 module.exports = {
-    updateTiles,
+    update,
     getTileToClick,
     changeTileState,
-    getTile,
     getTiles,
     isTileMissed,
+    draw
 }
+
+
+
