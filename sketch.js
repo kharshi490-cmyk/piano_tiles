@@ -81,11 +81,12 @@ const update = (world) => {
     }
 
     if (firstTile.rec.y >= 0) {
-        tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
+        const newTile = t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK);
+        newTile.rec.y = firstTile.rec.y - firstTile.rec.height;
+        tiles.unshift(newTile);
     }
 
     if (lastTile.rec.y >= screen.width + lastTile.rec.height) {
-        // tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
         tiles.pop();
     }
 
