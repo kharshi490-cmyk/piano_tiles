@@ -1,4 +1,5 @@
 const r = require("raylib");
+const t = require("./tiles");
 
 const drawGameOver = (lastTile, gameState) => {
     r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
@@ -37,6 +38,7 @@ const drawBackground = (background, screen) => {
 const reset = (world, screen, gameState) => {
     world.tiles = t.getTiles(screen, r.BLACK);
     gameState.isGameOver = false;
+    gameState.isWrongPressed = false;
     gameState.score = 0;
 }
 
