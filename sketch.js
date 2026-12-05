@@ -80,9 +80,13 @@ const update = (world) => {
         r.PlaySound(sound[3]);
     }
 
-    if (lastTile.rec.y >= screen.width + lastTile.rec.height) {
-        tiles.pop();
+    if (firstTile.rec.y >= 0) {
         tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
+    }
+
+    if (lastTile.rec.y >= screen.width + lastTile.rec.height) {
+        // tiles.unshift(t.getTile(firstTile.rec.width, firstTile.rec.height, -1, r.BLACK));
+        tiles.pop();
     }
 
     if (t.isTileMissed(lastTileClicked, screen)) {

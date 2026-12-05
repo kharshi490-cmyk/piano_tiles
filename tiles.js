@@ -27,7 +27,7 @@ const getTiles = ({ width, height }, color) => {
 
 const updateTiles = (tiles) => {
     for (const { rec } of tiles) {
-        rec.y += 4;
+        rec.y += 5;
     }
 }
 
@@ -35,7 +35,7 @@ const getTileToClick = (tiles) => {
     for (let i = tiles.length - 1; i >= 0; i--) {
         if (tiles[i].isClicked === false) return tiles[i];
     }
-    return tiles.at(-1);
+    return tiles.at(0);
 }
 
 const changeTileState = (key, lastTileClicked, gameState) => {
@@ -53,7 +53,9 @@ const changeTileState = (key, lastTileClicked, gameState) => {
 }
 
 const isTileMissed = (lastTileClicked, screen) => {
+    console.log(lastTileClicked);
     return lastTileClicked.rec.y + lastTileClicked.rec.height >= screen.height;
+
 }
 
 module.exports = {
