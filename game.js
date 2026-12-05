@@ -39,8 +39,28 @@ const reset = (world, screen, gameState) => {
     gameState.score = 0;
 }
 
+const getMelody = () => {
+    const sound1 = r.LoadSound("./Piano.mf.C4.wav");
+    const sound2 = r.LoadSound("./Piano.mf.D4.wav");
+    const sound3 = r.LoadSound("./Piano.mf.E4.wav");
+    const sound4 = r.LoadSound("./Piano.mf.G4.wav");
+    const sound5 = r.LoadSound("./Piano.mf.F4.wav");
+    const sound6 = r.LoadSound("./Piano.mf.A4.wav");
+
+    const melody = [
+        sound1, sound1, sound4, sound4, sound6, sound6, sound4,
+        sound5, sound5, sound3, sound3, sound2, sound2, sound1,
+        sound4, sound4, sound5, sound5, sound3, sound3, sound2,
+        sound4, sound4, sound5, sound5, sound3, sound3, sound2,
+        sound1, sound1, sound4, sound4, sound6, sound6, sound4,
+        sound5, sound5, sound3, sound3, sound2, sound2, sound1
+    ];
+    return melody;
+};
+
 module.exports = {
     drawBackground,
     drawGameOver,
     reset,
+    getMelody,
 }

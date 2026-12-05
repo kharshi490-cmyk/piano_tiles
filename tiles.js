@@ -59,7 +59,8 @@ const getTileToClick = (tiles) => {
     return tiles.at(0);
 }
 
-const changeTileState = (key, lastTileClicked, gameState) => {
+const changeTileState = (key, lastTileClicked, gameState, melody) => {
+    const sound = melody.at(0);
     const color = {
         r: 0,
         g: 0,
@@ -70,6 +71,9 @@ const changeTileState = (key, lastTileClicked, gameState) => {
         lastTileClicked.color = color;
         lastTileClicked.isClicked = true;
         gameState.score++;
+        r.PlaySound(sound);
+        melody.push(sound);
+        melody.shift();
     }
 }
 

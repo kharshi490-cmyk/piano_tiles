@@ -12,36 +12,25 @@ const setup = () => {
     r.SetTraceLogLevel(r.LOG_NONE);
     r.InitWindow(screen.width, screen.height, screen.title);
     r.InitAudioDevice();
-
-    const background = r.LoadTexture("./Neon Piano Dreams.png");
-
-    const sound1 = r.LoadSound("./Piano.mf.C4.wav");
-    const sound2 = r.LoadSound("./Piano.mf.D4.wav");
-    const sound3 = r.LoadSound("./Piano.mf.E4.wav");
-    const sound4 = r.LoadSound("./Piano.mf.G4.wav");
-
-    const sound = [sound1, sound2, sound3, sound4];
-
     r.SetTargetFPS(screen.FPS);
 
+    const background = r.LoadTexture("./Neon Piano Dreams.png");
+    const melody = g.getMelody();
+
     const tiles = t.getTiles(screen, r.BLACK);
-    const keys = {
-        "A": 0,
-        "S": 1,
-        "D": 2,
-        "F": 3,
-    };
+    const keys = { "A": 0, "S": 1, "D": 2, "F": 3 };
+
     const gameState = {
         img: r.LoadTexture("./Neon Rhythm Game Over.png"),
         isGameOver: false,
         score: 0,
     };
 
-    return { screen, tiles, keys, gameState, sound, background };
+    return { screen, tiles, keys, gameState, melody, background };
 }
 
 const update = (world) => {
-    const { screen, tiles, keys, gameState, sound } = world;
+    const { screen, tiles, keys, gameState, melody } = world;
     const lastTileClicked = t.getTileToClick(tiles);
 
     if (r.IsKeyDown(r.KEY_R)) {
@@ -53,20 +42,16 @@ const update = (world) => {
     t.update(tiles, screen.width);
 
     if (r.IsKeyPressed(r.KEY_A)) {
-        t.changeTileState(keys["A"], lastTileClicked, gameState);
-        r.PlaySound(sound[0]);
+        t.changeTileState(keys["A"], lastTileClicked, gameState, melody);
     }
     if (r.IsKeyPressed(r.KEY_S)) {
-        t.changeTileState(keys["S"], lastTileClicked, gameState);
-        r.PlaySound(sound[1]);
+        t.changeTileState(keys["S"], lastTileClicked, gameState, melody);
     }
     if (r.IsKeyPressed(r.KEY_D)) {
-        t.changeTileState(keys["D"], lastTileClicked, gameState);
-        r.PlaySound(sound[2]);
+        t.changeTileState(keys["D"], lastTileClicked, gameState, melody);
     }
     if (r.IsKeyPressed(r.KEY_F)) {
-        t.changeTileState(keys["F"], lastTileClicked, gameState);
-        r.PlaySound(sound[3]);
+        t.changeTileState(keys["F"], lastTileClicked, gameState, melody);
     }
 
     if (t.isTileMissed(lastTileClicked, screen)) {
@@ -105,5 +90,4 @@ module.exports = {
     draw,
     teardown,
 };
-
 
