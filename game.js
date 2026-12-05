@@ -2,6 +2,7 @@ const r = require("raylib");
 
 const drawGameOver = (lastTile, gameState) => {
     r.DrawRectangleRec(lastTile.rec, { r: 250, g: 81, b: 155, a: r.GetRandomValue(50, 150) });
+    r.DrawText("Score :" + gameState.score, 200, 400, 40, r.WHITE);
     r.DrawTexturePro(
         gameState.img,
         {
@@ -16,7 +17,7 @@ const drawGameOver = (lastTile, gameState) => {
             width: 500,
             height: 200,
         },
-        { x: 0, y: 0 },
+        { x: 0, y: 100 },
         0,
         r.WHITE
     );

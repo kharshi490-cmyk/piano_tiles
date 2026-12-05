@@ -61,20 +61,17 @@ const getTileToClick = (tiles) => {
 
 const changeTileState = (key, lastTileClicked, gameState, melody) => {
     const sound = melody.at(0);
-    const color = {
-        r: 0,
-        g: 0,
-        b: 0,
-        a: 140,
+    if (key !== lastTileClicked.col) {
+        gameState.isWrongPressed = true;
+        return;
     }
-    if (key === lastTileClicked.col) {
-        lastTileClicked.color = color;
-        lastTileClicked.isClicked = true;
-        gameState.score++;
-        r.PlaySound(sound);
-        melody.push(sound);
-        melody.shift();
-    }
+
+    lastTileClicked.color = r.ColorAlpha(r.BLACK, 0.45);
+    lastTileClicked.isClicked = true;
+    gameState.score++;
+    r.PlaySound(sound);
+    melody.push(sound);
+    melody.shift();
 }
 
 const isTileMissed = (lastTileClicked, screen) => {

@@ -24,6 +24,7 @@ const setup = () => {
         img: r.LoadTexture("./Neon Rhythm Game Over.png"),
         isGameOver: false,
         score: 0,
+        isWrongPressed: false,
     };
 
     return { screen, tiles, keys, gameState, melody, background };
@@ -61,7 +62,7 @@ const update = (world) => {
 
 const draw = (world) => {
     const { tiles, gameState, screen, background } = world;
-    const lastTile = tiles.at(-1);
+    const lastTileClicked = t.getTileToClick(tiles);
 
     r.BeginDrawing();
     r.ClearBackground(r.WHITE);
@@ -70,8 +71,12 @@ const draw = (world) => {
     t.draw(tiles);
     r.DrawText("Score : " + gameState.score, 450, 20, 25, r.WHITE);
 
-    if (gameState.isGameOver) {
-        g.drawGameOver(lastTile, gameState);
+    if (gameState.isWrongPressed) {
+        r.DrawText("WRONG KEY PRESSED", 100, 450, 40, r.WHITE);
+    }
+
+    if (gameState.isGameOver || gameState.isWrongPressed) {
+        g.drawGameOver(lastTileClicked, gameState);
     }
 
     r.EndDrawing();
